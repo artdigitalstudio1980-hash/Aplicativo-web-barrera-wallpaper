@@ -5,7 +5,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
 import { prisma } from '@/lib/prisma';
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !(session.user as any)?.isAdmin) {
@@ -13,7 +14,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     }
 
     const order = await prisma.order.findUnique({
-      where: { id: params.id },
+      where: { id: id },
       include: {
         user: {
           select: {
@@ -186,14 +187,15 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !(session.user as any)?.isAdmin) {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
     }
 
-    const existing = await prisma.order.findUnique({ where: { id: params.id } });
+    const existing = await prisma.order.findUnique({ where: { id: id } });
     if (!existing) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
@@ -222,7 +224,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     }
 
     const order = await prisma.order.update({
-      where: { id: params.id },
+      where: { id: id },
       data,
       select: {
         id: true,
@@ -243,19 +245,20 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !(session.user as any)?.isAdmin) {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
     }
 
-    const existing = await prisma.order.findUnique({ where: { id: params.id } });
+    const existing = await prisma.order.findUnique({ where: { id: id } });
     if (!existing) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
 
-    await prisma.order.delete({ where: { id: params.id } });
+    await prisma.order.delete({ where: { id: id } });
 
     return NextResponse.json({ success: true, message: 'Order deleted' });
   } catch (error: any) {

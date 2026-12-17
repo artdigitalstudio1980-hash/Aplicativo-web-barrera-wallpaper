@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { escapeHtml, escapeDeep } from './escape-html';
 
 // Se usará el SMTP proporcionado por Hostinger Webmail o cualquier otro SMTP gratuito (Gmail/Brevo)
 const transporter = nodemailer.createTransport({
@@ -15,9 +16,9 @@ export const sendOrderConfirmationEmail = async (orderId: string, customerEmail:
   try {
     const itemsListHtml = items.map(item => `
       <tr>
-        <td style="padding: 10px; border-bottom: 1px solid #ddd;">${item.name}</td>
-        <td style="padding: 10px; border-bottom: 1px solid #ddd;">${item.measurements ? `${item.measurements.width}x${item.measurements.height}m` : '1'}</td>
-        <td style="padding: 10px; border-bottom: 1px solid #ddd;">$${item.price}</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">${escapeHtml(item.name)}</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">${item.measurements ? `${escapeHtml(item.measurements.width)}x${escapeHtml(item.measurements.height)}m` : '1'}</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">$${escapeHtml(item.price)}</td>
       </tr>
     `).join('');
 
@@ -27,8 +28,8 @@ export const sendOrderConfirmationEmail = async (orderId: string, customerEmail:
       subject: `Confirmación de Orden #${orderId} - Barrera Wallpaper`,
       html: `
         <div style="font-family: Arial, sans-serif; max-w: 600px; margin: 0 auto; color: #333;">
-          <h2 style="color: #000; text-align: center;">¡Gracias por tu compra, ${customerName}!</h2>
-          <p>Hemos recibido tu pago y tu orden <strong>#${orderId}</strong> está siendo procesada.</p>
+          <h2 style="color: #000; text-align: center;">¡Gracias por tu compra, ${escapeHtml(customerName)}!</h2>
+          <p>Hemos recibido tu pago y tu orden <strong>#${escapeHtml(orderId)}</strong> está siendo procesada.</p>
           
           <h3>Detalle de Facturación:</h3>
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
@@ -71,14 +72,14 @@ export const sendWelcomeEmail = async (customerEmail: string, customerName: stri
     const mailOptions = {
       from: `"Barrera Wallpaper" <${process.env.SMTP_USER || 'ventas@barrerawallpaper.com'}>`,
       to: customerEmail,
-      subject: `Welcome to Barrera Wallpaper, ${customerName}!`,
+      subject: `Welcome to Barrera Wallpaper, ${customerName.replace(/[\r\n]/g, ' ')}!`,
       html: `
         <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; border: 1px solid #eee; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
           <div style="background-color: #000; padding: 40px 20px; text-align: center;">
             <h1 style="color: #fff; margin: 0; font-size: 28px; letter-spacing: 2px; text-transform: uppercase;">Barrera Wallpaper</h1>
           </div>
           <div style="padding: 40px 30px; background-color: #ffffff;">
-            <h2 style="color: #000; margin-top: 0;">Welcome to the family, ${customerName}!</h2>
+            <h2 style="color: #000; margin-top: 0;">Welcome to the family, ${escapeHtml(customerName)}!</h2>
             <p style="font-size: 16px; line-height: 1.6; color: #555;">
               Your account has been successfully created. You are now part of an exclusive community dedicated to transforming spaces into masterpieces.
             </p>
@@ -132,13 +133,13 @@ export const sendContactNotificationEmail = async (formData: {
             <h2 style="margin: 0; color: #000;">New Inquiry Received</h2>
           </div>
           <div style="padding: 20px;">
-            <p><strong>Name:</strong> ${formData.name}</p>
-            <p><strong>Email:</strong> ${formData.email}</p>
-            <p><strong>Phone:</strong> ${formData.phone || 'Not provided'}</p>
-            <p><strong>Subject:</strong> ${formData.subject}</p>
+            <p><strong>Name:</strong> ${escapeHtml(formData.name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(formData.email)}</p>
+            <p><strong>Phone:</strong> ${escapeHtml(formData.phone || 'Not provided')}</p>
+            <p><strong>Subject:</strong> ${escapeHtml(formData.subject)}</p>
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;" />
             <p><strong>Message:</strong></p>
-            <p style="white-space: pre-wrap; background-color: #f9f9f9; padding: 15px; border-radius: 5px;">${formData.message}</p>
+            <p style="white-space: pre-wrap; background-color: #f9f9f9; padding: 15px; border-radius: 5px;">${escapeHtml(formData.message)}</p>
           </div>
           <div style="background-color: #f8f9fa; padding: 15px; text-align: center; font-size: 12px; color: #777;">
             Sent from Barrera Wallpaper Contact Form
@@ -179,8 +180,8 @@ export const sendOrderConfirmationEmailV2 = async (
     const { renderOrderConfirmationEN } = await import('./email-templates/order-confirmation-en');
     const { renderOrderConfirmationES } = await import('./email-templates/order-confirmation-es');
     const html = isEN
-      ? renderOrderConfirmationEN({ ...data, orderNumber, customerName })
-      : renderOrderConfirmationES({ ...data, orderNumber, customerName });
+      ? renderOrderConfirmationEN(escapeDeep({ ...data, orderNumber, customerName }))
+      : renderOrderConfirmationES(escapeDeep({ ...data, orderNumber, customerName }));
 
     const mailOptions = {
       from: `"Barrera Wallpaper" <${process.env.SMTP_USER || 'ventas@barrerawallpaper.com'}>`,
@@ -214,7 +215,7 @@ export const sendAdminNotificationEmail = async (data: {
 }) => {
   try {
     const { renderAdminNotification } = await import('./email-templates/admin-notification');
-    const html = renderAdminNotification(data);
+    const html = renderAdminNotification(escapeDeep(data));
 
     const mailOptions = {
       from: `"Barrera Wallpaper System" <${process.env.SMTP_USER || 'ventas@barrerawallpaper.com'}>`,
@@ -244,7 +245,7 @@ export const sendContactConfirmationEmail = async (customerEmail: string, custom
             <h2 style="color: #fff; margin: 0; letter-spacing: 1px;">BARRERA WALLPAPER</h2>
           </div>
           <div style="padding: 40px 30px; text-align: center;">
-            <h3 style="color: #000;">Thank you for reaching out, ${customerName}!</h3>
+            <h3 style="color: #000;">Thank you for reaching out, ${escapeHtml(customerName)}!</h3>
             <p style="font-size: 16px; color: #666; line-height: 1.6;">
               We have received your inquiry and our team is already reviewing it. 
               We typically respond within 24 business hours.

@@ -13,7 +13,8 @@ async function checkAdmin(session: any) {
   return true;
 }
 
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const session = await getServerSession(authOptions);
   if (!(await checkAdmin(session))) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -26,7 +27,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     }
     const { firstName, lastName, email, phone, password } = parsed.data;
 
-    const existing = await prisma.user.findUnique({ where: { id: params.id } });
+    const existing = await prisma.user.findUnique({ where: { id: id } });
     if (!existing) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
@@ -51,7 +52,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     }
 
     const user = await prisma.user.update({
-      where: { id: params.id },
+      where: { id: id },
       data,
       select: {
         id: true,
@@ -69,7 +70,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     logAudit({
       action: "ADMIN_UPDATED_USER",
       entity: "User",
-      entityId: params.id,
+      entityId: id,
       userId: (session.user as any).id,
       email: user.email,
     });
@@ -81,28 +82,29 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
   }
 }
 
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const session = await getServerSession(authOptions);
   if (!(await checkAdmin(session))) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   try {
-    const user = await prisma.user.findUnique({ where: { id: params.id } });
+    const user = await prisma.user.findUnique({ where: { id: id } });
     if (!user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    if ((session.user as any).id === params.id) {
+    if ((session.user as any).id === id) {
       return NextResponse.json({ error: "Cannot delete yourself" }, { status: 400 });
     }
 
-    await prisma.user.delete({ where: { id: params.id } });
+    await prisma.user.delete({ where: { id: id } });
 
     logAudit({
       action: "ADMIN_DELETED_USER",
       entity: "User",
-      entityId: params.id,
+      entityId: id,
       userId: (session.user as any).id,
       email: user.email,
     });

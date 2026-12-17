@@ -9,8 +9,9 @@ import { logAudit } from '@/lib/audit';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !(session.user as any)?.isAdmin) {
@@ -21,7 +22,7 @@ export async function GET(
     }
 
     const product = await prisma.product.findUnique({
-      where: { id: params.id },
+      where: { id: id },
       include: {
         category: true
       }
@@ -50,8 +51,9 @@ export async function GET(
 // PUT - Update product
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !(session.user as any)?.isAdmin) {
@@ -87,7 +89,7 @@ export async function PUT(
 
     // Check if product exists
     const existingProduct = await prisma.product.findUnique({
-      where: { id: params.id }
+      where: { id: id }
     });
 
     if (!existingProduct) {
@@ -102,7 +104,7 @@ export async function PUT(
       const slugTaken = await prisma.product.findFirst({
         where: {
           slug,
-          id: { not: params.id }
+          id: { not: id }
         }
       });
 
@@ -118,7 +120,7 @@ export async function PUT(
       const skuTaken = await prisma.product.findFirst({
         where: {
           sku,
-          id: { not: params.id }
+          id: { not: id }
         }
       });
 
@@ -141,7 +143,7 @@ export async function PUT(
 
     // Update product
     const product = await prisma.product.update({
-      where: { id: params.id },
+      where: { id: id },
       data: {
         ...(name && { name }),
         ...(nameEs && { nameEs }),
@@ -193,8 +195,9 @@ export async function PUT(
 // DELETE - Delete product
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !(session.user as any)?.isAdmin) {
@@ -206,7 +209,7 @@ export async function DELETE(
 
     // Check if product exists
     const product = await prisma.product.findUnique({
-      where: { id: params.id }
+      where: { id: id }
     });
 
     if (!product) {
@@ -227,13 +230,13 @@ export async function DELETE(
 
     // Delete product
     await prisma.product.delete({
-      where: { id: params.id }
+      where: { id: id }
     });
 
     logAudit({
       action: 'PRODUCT_DELETED',
       entity: 'Product',
-      entityId: params.id,
+      entityId: id,
       userId: (session.user as any).id,
       metadata: { name: product.name, sku: product.sku },
     });

@@ -2,9 +2,10 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getToken } from 'next-auth/jwt';
 import { limit, checkoutLimit, aiLimit } from '@/lib/ratelimit';
+import { getClientIp } from '@/lib/client-ip';
 
 export async function middleware(request: NextRequest) {
-  const ip = request.ip ?? '127.0.0.1';
+  const ip = getClientIp(request);
   const pathname = request.nextUrl.pathname;
 
   if (pathname.startsWith('/api/auth') || pathname.startsWith('/api/contact')) {
@@ -55,7 +56,7 @@ export async function middleware(request: NextRequest) {
     });
 
     if (!token || !token.isAdmin) {
-      console.warn(`Intento de acceso no autorizado a ${pathname} desde ${request.ip}`);
+      console.warn(`Intento de acceso no autorizado a ${pathname} desde ${ip}`);
 
       if (pathname.startsWith('/api/')) {
         return NextResponse.json(

@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
 import { prisma } from '@/lib/prisma';
 import Replicate from "replicate";
 import fs from 'fs';
@@ -38,7 +39,7 @@ const sanitizePrompt = (prompt: string): string => {
 export async function POST(req: NextRequest) {
   try {
     // 1. Rate Limiting
-    const ip = req.ip ?? '127.0.0.1';
+    const ip = getClientIp(req);
     const { success } = await limit(ip);
     if (!success) {
       return NextResponse.json({ error: 'Too many requests' }, { status: 429 });

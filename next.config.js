@@ -6,9 +6,7 @@ const nextConfig = {
   output: process.env.NEXT_OUTPUT_MODE,
   trailingSlash: true,
   poweredByHeader: false,
-  experimental: {
-    outputFileTracingRoot: path.join(__dirname, '../'),
-  },
+  outputFileTracingRoot: path.join(__dirname, '../'),
   eslint: {
     ignoreDuringBuilds: true,
   },

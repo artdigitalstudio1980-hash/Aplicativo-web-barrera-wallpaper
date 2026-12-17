@@ -19,7 +19,7 @@ CI runs `yarn build` as the primary verification.
 
 ## Framework & Key Libraries
 
-- **Next.js 14.2.35** (App Router), React 18, TypeScript 5.2
+- **Next.js 15.5.31** (App Router), React 19, TypeScript 5.9 — `params`, `cookies()` y `headers()` son asíncronos; `req.ip` no existe (usar `lib/client-ip.ts`)
 - **NextAuth v4** — JWT strategy, credentials provider only (no OAuth)
 - **Prisma 6** — MySQL, binary engine (`engineType = "binary"`), target `debian-openssl-1.1.x` for Hostinger compat
 - **shadcn/ui** — `style: "default"`, `baseColor: "neutral"`, CSS variables

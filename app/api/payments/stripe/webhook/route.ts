@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
 import { headers } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 import { stripe } from '@/lib/stripe';
@@ -12,14 +13,14 @@ const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.ip ?? '127.0.0.1';
+    const ip = getClientIp(req);
     const { success } = await checkoutLimit(`rl_webhook_stripe_${ip}`);
     if (!success) {
       return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
     }
 
     const body = await req.text();
-    const signature = headers().get('stripe-signature');
+    const signature = (await headers()).get('stripe-signature');
 
     if (!signature) {
       return NextResponse.json(

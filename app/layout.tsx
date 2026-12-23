@@ -25,14 +25,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://barrerawallpaper.com'),
   title: {
-    default: "Barrera Wallpaper - Premium Wall Coverings by Oscar Barrera",
+    default: "Barrera Wallpaper — Wallpaper Installation & Design Miami",
     template: "%s | Barrera Wallpaper",
   },
-  description: "Transform your space with premium wallpaper designs. Discover Oscar Barrera's artistic vision where design, art, and technology converge. AI-powered custom wallpaper, installation services in Miami & USA.",
-  keywords: "Barrera Wallpaper, Oscar Barrera, wallpaper Miami, premium wallpaper, custom wallpaper, wall coverings, interior design, papel tapiz, papel tapiz Miami, AI wallpaper",
-  authors: [{ name: "Oscar Barrera", url: "https://barrerawallpaper.com/about" }],
+  description: "Professional wallpaper installation and custom wallpaper design in Miami & North Miami Beach by Oscar Barrera. Residential and commercial wallpaper installer serving Miami-Dade County, Sunny Isles Beach and Palm Beach.",
+  keywords: "Barrera Wallpaper, Oscar Barrera, wallpaper installation Miami, wallpaper installer Miami, wallpaper installation North Miami Beach, residential wallpaper installation, commercial wallpaper installation, wallpaper design and installation Miami, premium wallpaper, SYSTEXX",
+  authors: [{ name: "Oscar Barrera", url: "https://barrerawallpaper.com/about/" }],
   creator: "Barrera Wallpaper",
   publisher: "Barrera Wallpaper",
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   robots: {
     index: true,
     follow: true,

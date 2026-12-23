@@ -15,7 +15,7 @@ import { Input } from './ui/input';
 import PromoBanner from './promo-banner';
 
 export default function Footer() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,11 +42,11 @@ export default function Footer() {
               {t('footerDescription')}
             </p>
             <div className="flex space-x-4">
-              <a href="https://instagram.com/barrerawallpaper" className="text-gray-400 hover:text-black transition-colors">
-                <Instagram className="w-5 h-5" />
+              <a href="https://instagram.com/barrerawallpaper" target="_blank" rel="noopener noreferrer" aria-label="Barrera Wallpaper on Instagram" className="text-gray-400 hover:text-black transition-colors">
+                <Instagram className="w-5 h-5" aria-hidden="true" />
               </a>
-              <a href="https://facebook.com/barrerawallpaper" className="text-gray-400 hover:text-black transition-colors">
-                <Facebook className="w-5 h-5" />
+              <a href="https://facebook.com/barrerawallpaper" target="_blank" rel="noopener noreferrer" aria-label="Barrera Wallpaper on Facebook" className="text-gray-400 hover:text-black transition-colors">
+                <Facebook className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -83,22 +83,27 @@ export default function Footer() {
             <h3 className="font-light text-lg tracking-wide text-gray-900 uppercase">{t('services')}</h3>
             <ul className="space-y-3 text-sm">
               <li>
-                <Link href="/services" className="text-gray-600 hover:text-black transition-colors font-light">
+                <Link href="/installation/" className="text-gray-600 hover:text-black transition-colors font-light">
                   {t('residentialInstallation')}
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="text-gray-600 hover:text-black transition-colors font-light">
+                <Link href="/services/" className="text-gray-600 hover:text-black transition-colors font-light">
                   {t('commercialSolutions2')}
                 </Link>
               </li>
               <li>
-                <Link href="/design" className="text-gray-600 hover:text-black transition-colors font-light">
+                <Link href="/service-areas/" className="text-gray-600 hover:text-black transition-colors font-light">
+                  {locale === 'es' ? 'Áreas de Servicio' : 'Service Areas'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/design/" className="text-gray-600 hover:text-black transition-colors font-light">
                   {t('aiDesignStudio')}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-gray-600 hover:text-black transition-colors font-light">
+                <Link href="/contact/" className="text-gray-600 hover:text-black transition-colors font-light">
                   {t('consultation')}
                 </Link>
               </li>

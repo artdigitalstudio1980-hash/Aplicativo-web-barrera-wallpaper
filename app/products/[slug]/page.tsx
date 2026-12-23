@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     title: `${product.name} - Premium Wallpaper`,
     description: product.description || `${product.name} by Barrera Wallpaper. Premium quality wallpaper in ${product.category?.name || 'various styles'}. Shop online with worldwide shipping.`,
     keywords: `${product.name}, ${product.category?.name || 'wallpaper'}, premium wallpaper, buy wallpaper online`,
-    alternates: { canonical: `/products/${product.slug}` },
+    alternates: { canonical: `/products/${product.slug}/` },
     openGraph: {
       title: `${product.name} - Barrera Wallpaper`,
       description: product.description || `${product.name} - Premium wallpaper by Barrera Wallpaper`,

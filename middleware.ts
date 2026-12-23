@@ -18,6 +18,16 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  if (pathname.startsWith('/api/service-area')) {
+    const { success } = await limit(`rl_service_area_${ip}`);
+    if (!success) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+  }
+
   if (pathname.startsWith('/api/checkout') || pathname.startsWith('/api/payments')) {
     const { success } = await checkoutLimit(`rl_checkout_${ip}`);
     if (!success) {
@@ -83,5 +93,6 @@ export const config = {
     '/api/ai/:path*',
     '/api/ai-wallpaper/:path*',
     '/api/installations/:path*',
+    '/api/service-area/:path*',
   ],
 };

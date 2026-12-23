@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Services',
   description: 'Explore Barrera Wallpaper professional services: residential & commercial installation, AI-powered design, custom wallpaper creation, and expert consultation in Miami, FL.',
   keywords: 'wallpaper services, interior design services, wallpaper installation, custom wallpaper design, AI wallpaper design, Miami wallpaper',
-  alternates: { canonical: '/services' },
+  alternates: { canonical: '/services/' },
   openGraph: {
     title: 'Wallpaper Services - Barrera Wallpaper',
     description: 'Professional wallpaper services: installation, AI-powered design, custom creation, and expert consultation in Miami.',

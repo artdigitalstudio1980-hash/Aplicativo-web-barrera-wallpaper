@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import ServiceAreaSection from '@/components/service-area/service-area-section';
 import { useLocale } from '@/components/locale-context';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -192,7 +193,7 @@ export default function InstallationPage() {
       </section>
 
       {/* Form */}
-      <section ref={formRef} className="py-16 bg-gray-50">
+      <section ref={formRef} id="request-estimate" className="py-16 bg-gray-50 scroll-mt-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={formInView ? { opacity: 1, y: 0 } : {}}
@@ -441,6 +442,8 @@ export default function InstallationPage() {
           </form>
         </motion.div>
       </section>
+
+      <ServiceAreaSection estimateHref="#request-estimate" />
     </div>
   );
 }

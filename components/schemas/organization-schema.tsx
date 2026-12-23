@@ -1,4 +1,6 @@
 import JsonLdScript from '@/components/json-ld-script';
+import { AREA_SERVED } from '@/components/schemas/service-schema';
+import { BUSINESS_LOCATION } from '@/lib/service-area';
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://barrerawallpaper.com';
 
@@ -31,17 +33,14 @@ export function OrganizationSchema() {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 25.934,
-      longitude: -80.144,
+      latitude: BUSINESS_LOCATION.lat,
+      longitude: BUSINESS_LOCATION.lng,
     },
+    hasMap: `${baseUrl}/service-areas/`,
     telephone: '+1-954-544-1740',
     email: 'infobarrerawallpaper@gmail.com',
     priceRange: '$$-$$$',
-    areaServed: [
-      { '@type': 'City', name: 'Miami' },
-      { '@type': 'State', name: 'Florida' },
-      { '@type': 'Country', name: 'US' },
-    ],
+    areaServed: AREA_SERVED,
     sameAs: [
       'https://facebook.com/barrerawallpaper',
       'https://instagram.com/barrerawallpaper',

@@ -3,6 +3,7 @@ import { MetadataRoute } from 'next';
 const base = process.env.NEXT_PUBLIC_BASE_URL || 'https://barrerawallpaper.com';
 
 const CATEGORY_SLUGS = ['systexx-pure', 'systexx-phantasy', 'systexx-active'] as const;
+const SERVICE_AREA_CITY_SLUGS = ['miami', 'north-miami-beach', 'sunny-isles-beach', 'palm-beach'] as const;
 
 async function getProductSlugs(): Promise<string[]> {
   try {
@@ -23,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/catalog/`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/services/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/installation/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/service-areas/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/calculator/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/design/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/about/`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
@@ -46,5 +48,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...collectionRoutes, ...productRoutes];
+  const cityRoutes: MetadataRoute.Sitemap = SERVICE_AREA_CITY_SLUGS.map((slug) => ({
+    url: `${base}/service-areas/${slug}/`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...cityRoutes, ...collectionRoutes, ...productRoutes];
 }

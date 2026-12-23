@@ -32,6 +32,25 @@ test.describe('Smoke Tests — Static Pages', () => {
     expect(response?.status()).toBe(200);
   });
 
+  test('Service Areas page carga con título', async ({ page }) => {
+    const response = await page.goto('/service-areas/');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
+  test('Service Area Miami landing page carga', async ({ page }) => {
+    const response = await page.goto('/service-areas/miami/');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
+  test('Service Area KML 2.2 accesible', async ({ request }) => {
+    const res = await request.get('/service-area.kml');
+    expect(res.status()).toBe(200);
+    const text = await res.text();
+    expect(text).toContain('http://www.opengis.net/kml/2.2');
+  });
+
   test('Página 404 muestra error', async ({ page }) => {
     const response = await page.goto('/pagina-que-no-existe-xyz/');
     expect(response?.status()).toBe(404);
@@ -72,6 +91,23 @@ test.describe('Smoke Tests — API Validation', () => {
   test('POST /api/checkout sin items retorna 400', async ({ request }) => {
     const res = await request.post('/api/checkout/', {
       data: {},
+    });
+    expect(res.status()).toBe(400);
+  });
+
+  test('POST /api/service-area/check con coordenadas en Miami-Dade retorna inside', async ({ request }) => {
+    const res = await request.post('/api/service-area/check/', {
+      data: { lat: 25.93242, lng: -80.13516 },
+    });
+    expect(res.status()).toBe(200);
+    const body = await res.json();
+    expect(body.success).toBe(true);
+    expect(body.status).toBe('inside');
+  });
+
+  test('POST /api/service-area/check con query inválida retorna 400', async ({ request }) => {
+    const res = await request.post('/api/service-area/check/', {
+      data: { query: '<script>alert(1)</script>' },
     });
     expect(res.status()).toBe(400);
   });

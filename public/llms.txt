@@ -14,16 +14,19 @@ Barrera Wallpaper is a Miami-based premium wall coverings company founded by Osc
 - Homepage: https://barrerawallpaper.com
 - Catalog: https://barrerawallpaper.com/catalog
 - SYSTEXX Technology: https://barrerawallpaper.com/design
-- Installation Services: https://barrerawallpaper.com/installation
-- About Oscar Barrera: https://barrerawallpaper.com/about
+- Installation Services: https://barrerawallpaper.com/installation/
+- Service Areas Map: https://barrerawallpaper.com/service-areas/
+- Service Area KML 2.2: https://barrerawallpaper.com/service-area.kml
+- About Oscar Barrera: https://barrerawallpaper.com/about/
 - Contact: https://barrerawallpaper.com/contact
 - Wallpaper Calculator: https://barrerawallpaper.com/calculator
 
 ## Service Area
 
-- Primary: Miami, Florida metropolitan area
-- Secondary: Throughout Florida and select US locations
-- Shipping: Nationwide and worldwide
+- Primary Region: Greater Miami Area (Miami-Dade County, FL), including North Miami Beach and Sunny Isles Beach
+- Additional Listed Location: Palm Beach, FL
+- KML File: https://barrerawallpaper.com/service-area.kml
+- Shipping: Nationwide and worldwide for wallpaper products
 
 ## Contact
 

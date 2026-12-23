@@ -408,7 +408,7 @@ export default function AboutPage() {
             className="bg-black rounded-[5rem] p-16 md:p-32 text-white relative overflow-hidden text-center md:text-left"
           >
              <div className="absolute inset-0 opacity-40">
-                <Image src="/images/about/design-detail.webp" alt="" fill className="object-cover" unoptimized />
+                <Image src="/images/about/design-detail.webp" alt="Close-up detail of a premium textured wallpaper installed by Barrera Wallpaper" fill className="object-cover" unoptimized />
                 <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
              </div>
              
